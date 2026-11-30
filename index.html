@@ -5,7 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tyler Matula | Mechanical Engineering Portfolio</title>
 <meta name="description" content="Tyler Matula, Mechanical Engineering Student at the University of Connecticut: CAD projects, Python projects, Skills, Academic journey">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23000e2f'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%234d8cff'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#000e2f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tyler Matula">
+<meta property="og:title" content="Tyler Matula | Mechanical Engineering Portfolio">
+<meta property="og:description" content="Tyler Matula, Mechanical Engineering Student at the University of Connecticut: CAD projects, Python projects, Skills, Academic journey">
+<meta property="og:url" content="https://tyler-matula.github.io/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23000e2f'/%3E%3Cpath d='M14.1 7.0L14.7 3.6L17.3 3.6L17.9 7.0L21.0 8.3L23.9 6.3L25.7 8.1L23.7 11.0L25.0 14.1L28.4 14.7L28.4 17.3L25.0 17.9L23.7 21.0L25.7 23.9L23.9 25.7L21.0 23.7L17.9 25.0L17.3 28.4L14.7 28.4L14.1 25.0L11.0 23.7L8.1 25.7L6.3 23.9L8.3 21.0L7.0 17.9L3.6 17.3L3.6 14.7L7.0 14.1L8.3 11.0L6.3 8.1L8.1 6.3L11.0 8.3Z' fill='%234d8cff'/%3E%3Ccircle cx='16' cy='16' r='3.6' fill='%23000e2f'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -40,7 +47,6 @@
   --slate-dark: #263147;
   --slate-mid: #4d5a75;
   --ink: #0b1630;
-  --paper: #ffffff;
   --gray: #e6ebf3;
   --line: rgba(0,14,47,.14);
   --line-dark: rgba(255,255,255,.16);
@@ -49,7 +55,6 @@
   --ease-out: cubic-bezier(.22,1,.36,1);
   --ease-spring: cubic-bezier(.2,1.18,.32,1);
   --ease-smooth: cubic-bezier(.4,0,.2,1);
-  --scroll-p: 0;
 }
 
 * {
@@ -92,6 +97,7 @@ a {
 }
 
 .progress {
+  --scroll-p: 0;
   position: fixed;
   top: 0;
   left: 0;
@@ -157,7 +163,7 @@ section {
 }
 
 .light {
-  background: var(--paper);
+  background: var(--white);
 }
 
 .dark {
@@ -862,7 +868,6 @@ section {
   border-color: var(--blue-bright);
 }
 
-.file-dl[aria-disabled="true"],
 .file-dl:disabled {
   opacity: .72;
   cursor: not-allowed;
@@ -923,7 +928,8 @@ section {
   opacity: .85;
 }
 
-.pane label {
+.pane label,
+.pane .pane-label {
   font: 600 11px var(--sans);
   letter-spacing: .14em;
   text-transform: uppercase;
@@ -1223,12 +1229,43 @@ pre {
 }
 
 .skill-img-box {
+  position: relative;
   width: 100%;
   aspect-ratio: 16/10;
   border-radius: 10px;
   border: 1px dashed var(--line-dark);
   overflow: hidden;
   transition: transform .35s var(--ease-spring),border-color .28s var(--ease-smooth);
+}
+
+.skill-img-box::after {
+  content: attr(data-caption);
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--white);
+  background: rgba(0,14,47,.88);
+  opacity: 0;
+  transform: translateY(4px);
+  pointer-events: none;
+  transition: opacity .2s var(--ease-smooth),transform .2s var(--ease-smooth);
+}
+
+@media (hover:hover) {
+  .skill-img-box:hover::after {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.skill-img-box.tip::after {
+  opacity: 1;
+  transform: none;
 }
 
 .skill-img-box img {
@@ -1305,7 +1342,7 @@ pre {
   height: 12px;
   border-radius: 50%;
   border: 2.5px solid var(--blue);
-  background: radial-gradient(circle,var(--blue) calc(var(--node-fill) * 62%),var(--paper) calc(var(--node-fill) * 62% + .5%));
+  background: radial-gradient(circle,var(--blue) calc(var(--node-fill) * 62%),var(--white) calc(var(--node-fill) * 62% + .5%));
   box-shadow: 0 0 0 calc(2px + var(--node-fill) * 4px) rgba(29,99,220,calc(.08 + var(--node-fill) * .12));
   transition: box-shadow .16s var(--ease-out);
 }
@@ -1479,9 +1516,6 @@ pre {
 }
 
 @media (prefers-reduced-motion:reduce) {
-  html {
-    scroll-behavior: auto;
-  }
   *,
   *::before,
   *::after {
@@ -1538,7 +1572,7 @@ pre {
       <p>I am a first-year Mechanical Engineering student in the Honors Program at the University of Connecticut. Having earned 60+ credits through high school dual enrollment programs, I started with sophomore academic standing, and my coursework so far includes Physics I, Calculus II, Computing, and Design Labs. Since arriving, I have had the opportunity to participate in several organizations, including Formula SAE and the American Society of Mechanical Engineers (ASME).</p>
       <p>I was initially drawn to mechanical engineering because I wanted to better understand the complex systems I interact with every day and, hopefully, innovate them in ways that improve the human condition. I am actively seeking research and internship opportunities, particularly related to aerospace, manufacturing, and medical technologies.</p>
     </div>
-    <div class="resume-box" aria-label="Résumé">
+    <div class="resume-box" role="group" aria-label="Résumé">
       <div class="resume-meta">
         <div class="resume-top">
           <span class="resume-label">Tyler Matula - Résumé</span>
@@ -1548,7 +1582,7 @@ pre {
       </div>
       <div class="resume-actions">
         <button type="button" class="btn-primary" id="resumePreview">Preview</button>
-        <a class="btn-ghost" id="resumeDownload" href="resume/Tyler-Matula-Resume.pdf" download>Download</a>
+        <a class="btn-ghost" href="r%C3%A9sum%C3%A9/Tyler%20Matula%20-%20R%C3%A9sum%C3%A9.pdf" download>Download</a>
       </div>
     </div>
   </div>
@@ -1560,9 +1594,9 @@ pre {
       <h2 class="rv">CAD Work</h2>
       <h3 class="rv" id="cadTitle">Fuel Rail</h3>
       <p class="cad-desc" id="cadDesc"></p>
-      <div class="tabs" id="cadTabs" aria-label="CAD Models"></div>
+      <div class="tabs" id="cadTabs" role="group" aria-label="CAD Models"></div>
       <div class="cad-controls-head" id="cadControlsHead">View Controls</div>
-      <div class="ctl" aria-labelledby="cadControlsHead">
+      <div class="ctl" role="group" aria-labelledby="cadControlsHead">
         <button type="button" data-v="iso">Iso</button>
         <button type="button" data-v="front">Front</button>
         <button type="button" data-v="top">Top</button>
@@ -1574,7 +1608,7 @@ pre {
     <div class="cad-panel">
       <div class="stage" id="stage"><p class="msg" id="cadMsg">3D viewer loads when scrolled into view.</p></div>
       <div class="below-dl">
-        <button type="button" class="file-dl" id="cDownload" disabled aria-disabled="true">Download Unavailable: Protected Team Asset</button>
+        <button type="button" class="file-dl" id="cDownload" disabled>Download Unavailable: Protected Team Asset</button>
       </div>
     </div>
   </div>
@@ -1583,7 +1617,7 @@ pre {
 <section class="code light" id="code" data-theme="light">
   <div class="wrap">
     <h2 class="rv">Programming Projects</h2>
-    <div class="tabs" id="pyTabs" aria-label="Python Programs"></div>
+    <div class="tabs" id="pyTabs" role="group" aria-label="Python Programs"></div>
     <p id="pyDesc" class="lede"></p>
     <p id="pyNote" class="py-note"></p>
     <div class="ide">
@@ -1593,8 +1627,8 @@ pre {
       </div>
       <div class="console-col">
         <div class="pane">
-          <label>Console</label>
-          <pre id="pyOut" aria-live="polite"></pre>
+          <span class="pane-label" id="pyOutLabel">Console</span>
+          <pre id="pyOut" role="log" aria-labelledby="pyOutLabel"></pre>
           <form class="py-prompt" id="pyPrompt" autocomplete="off">
             <span class="py-prompt-text" id="pyPromptText"></span>
             <div class="py-prompt-row">
@@ -1624,8 +1658,8 @@ pre {
         <h3>Computer-aided Design</h3>
         <p>I have experience using CAD software, including SolidWorks, and earned my CSWA certificate last February. I am excited to develop my skills as I work with more complex CAD modeling.</p>
         <div class="skill-img">
-          <div class="skill-img-box">
-            <img src="images/SolidWorks-CSWA-Certificate.png" alt="SolidWorks Certified Associate (CSWA) Certificate">
+          <div class="skill-img-box" data-caption="Tyler Matula - SolidWorks CSWA certificate">
+            <img src="images/SolidWorks-CSWA-Certificate.png" loading="lazy" decoding="async" alt="SolidWorks CSWA certificate">
           </div>
         </div>
       </div>
@@ -1644,7 +1678,7 @@ pre {
       <div>
         <h3>Technical Communication</h3>
         <p>ME 1100: Technical Communication for Engineers has developed my ability to communicate technical information across diverse audiences. Several assignments from the course can be viewed below and are intended to showcase my skills in structured technical writing.</p>
-        <div class="reports-dl" aria-label="ME 1100 Reports">
+        <div class="reports-dl" role="group" aria-label="ME 1100 Reports">
           <span class="reports-title">View Technical Writing Samples</span>
           <div class="report-links" id="me1100ReportLinks"></div>
         </div>
@@ -1736,8 +1770,8 @@ pre {
     <div class="modal-bar">
       <span class="modal-title" id="resumeModalTitle">Tyler Matula &mdash; Résumé</span>
       <div class="modal-tools">
-        <a class="btn-ghost" id="resumeNewTab" href="resume/Tyler-Matula-Resume.pdf" target="_blank" rel="noopener">Open in Tab</a>
-        <a class="btn-primary" id="resumeModalDownload" href="resume/Tyler-Matula-Resume.pdf" download>Download</a>
+        <a class="btn-ghost" href="r%C3%A9sum%C3%A9/Tyler%20Matula%20-%20R%C3%A9sum%C3%A9.pdf" target="_blank" rel="noopener">Open in Tab</a>
+        <a class="btn-primary" href="r%C3%A9sum%C3%A9/Tyler%20Matula%20-%20R%C3%A9sum%C3%A9.pdf" download>Download</a>
         <button type="button" class="modal-close" id="resumeClose">Close</button>
       </div>
     </div>
@@ -2082,20 +2116,51 @@ $$('p', aboutWords).forEach(p => {
   wordSpans.push(...$$('span', p));
 });
 
+const progressBar = $('.progress');
+const pageTop = el => {
+  let top = 0;
+  for(let node = el; node; node = node.offsetParent) top += node.offsetTop;
+  return top;
+};
+
+// Layout is measured only when the page size changes, never inside the scroll handler.
+let layout = {};
+function measureLayout(){
+  layout = {
+    docHeight: document.documentElement.scrollHeight,
+    heroHeight: heroSection.offsetHeight,
+    wordsTop: pageTop(aboutWords),
+    wordsHeight: aboutWords.offsetHeight,
+    trackTop: timelineList ? pageTop(timelineList) : 0,
+    trackHeight: timelineList ? timelineList.offsetHeight : 0,
+    nodeTops: timelineItems.map(pageTop),
+    sections: themedSections.map(sec => {
+      const top = pageTop(sec);
+      return {top, bottom: top + sec.offsetHeight, theme: sec.dataset.theme};
+    })
+  };
+}
+
+let wordsOn = 0;
+let trackFillValue = '';
+let reducedMotionApplied = false;
+const nodeFillValues = [];
+
 function updateScrollState(){
   const y = scrollY;
   const vh = innerHeight;
-  const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
-  document.documentElement.style.setProperty('--scroll-p', clamp(y / maxScroll).toFixed(4));
+  progressBar.style.setProperty('--scroll-p', clamp(y / Math.max(1, layout.docHeight - vh)).toFixed(4));
   navBar.classList.toggle('scrolled', y > 24);
 
   if(prefersReducedMotion){
-    wordSpans.forEach(span => span.classList.add('on'));
-    if(timelineList) timelineList.style.setProperty('--track-fill', '1');
-    timelineItems.forEach(item => item.style.setProperty('--node-fill', '1'));
+    if(!reducedMotionApplied){
+      reducedMotionApplied = true;
+      wordSpans.forEach(span => span.classList.add('on'));
+      if(timelineList) timelineList.style.setProperty('--track-fill', '1');
+      timelineItems.forEach(item => item.style.setProperty('--node-fill', '1'));
+    }
   }else{
-    const heroRange = Math.max(1, heroSection.offsetHeight - vh);
-    const p = clamp(y / heroRange);
+    const p = clamp(y / Math.max(1, layout.heroHeight - vh));
     heroCopy.style.transform = `translateY(${-p * 9}vh) scale(${1 - p * .24})`;
     heroCopy.style.opacity = clamp(1.55 - p * 1.55);
     gearsSvg.style.transform = `scale(${1 + p * .55})`;
@@ -2103,34 +2168,40 @@ function updateScrollState(){
     gearA.setAttribute('transform', `rotate(${turn} ${GEAR_A.cx} ${GEAR_A.cy})`);
     gearB.setAttribute('transform', `rotate(${-turn * GEAR_A.teeth / GEAR_B.teeth} ${GEAR_B.cx} ${GEAR_B.cy})`);
 
-    const wordsRect = aboutWords.getBoundingClientRect();
-    const wordProgress = clamp((vh * .82 - wordsRect.top) / Math.max(1, vh * .52 + wordsRect.height * .55));
-    wordSpans.forEach((span, index) => span.classList.toggle('on', index < wordProgress * wordSpans.length + 1));
+    const wordProgress = clamp((vh * .82 - (layout.wordsTop - y)) / Math.max(1, vh * .52 + layout.wordsHeight * .55));
+    const targetWords = Math.min(wordSpans.length, Math.ceil(wordProgress * wordSpans.length + 1));
+    for(let i = wordsOn; i < targetWords; i++) wordSpans[i].classList.add('on');
+    for(let i = wordsOn - 1; i >= targetWords; i--) wordSpans[i].classList.remove('on');
+    wordsOn = targetWords;
 
     if(timelineList){
-      const trackRect = timelineList.getBoundingClientRect();
-      const trackStart = trackRect.top + 30;
-      const trackHeight = Math.max(1, trackRect.height - 60);
       const fillAnchor = vh * 0.68;
-      const trackFill = clamp((fillAnchor - trackStart) / trackHeight);
-      timelineList.style.setProperty('--track-fill', trackFill.toFixed(4));
+      const trackStart = layout.trackTop - y + 30;
+      const trackHeight = Math.max(1, layout.trackHeight - 60);
+      const trackFill = clamp((fillAnchor - trackStart) / trackHeight).toFixed(4);
+      if(trackFill !== trackFillValue){
+        trackFillValue = trackFill;
+        timelineList.style.setProperty('--track-fill', trackFill);
+      }
 
-      timelineItems.forEach(item => {
-        const nodeY = item.getBoundingClientRect().top + 35;
-        const fill = clamp((fillAnchor - nodeY) / 90);
-        item.style.setProperty('--node-fill', fill.toFixed(4));
+      timelineItems.forEach((item, idx) => {
+        const nodeY = layout.nodeTops[idx] - y + 35;
+        const fill = clamp((fillAnchor - nodeY) / 90).toFixed(4);
+        if(fill !== nodeFillValues[idx]){
+          nodeFillValues[idx] = fill;
+          item.style.setProperty('--node-fill', fill);
+        }
       });
     }
   }
 
   let activeTheme = 'dark';
   if(!navBar.classList.contains('open')){
-    themedSections.forEach(sec => {
-      const rect = sec.getBoundingClientRect();
-      if(rect.top <= 56 && rect.bottom > 56) activeTheme = sec.dataset.theme;
+    layout.sections.forEach(sec => {
+      if(sec.top - y <= 56 && sec.bottom - y > 56) activeTheme = sec.theme;
     });
   }
-  navBar.dataset.t = activeTheme;
+  if(navBar.dataset.t !== activeTheme) navBar.dataset.t = activeTheme;
 }
 
 let scrollScheduled = false;
@@ -2143,16 +2214,27 @@ const scheduleScrollUpdate = () => {
   });
 };
 
+let measureScheduled = false;
+const scheduleMeasure = () => {
+  if(measureScheduled) return;
+  measureScheduled = true;
+  requestAnimationFrame(() => {
+    measureScheduled = false;
+    measureLayout();
+    updateScrollState();
+  });
+};
+
 addEventListener('scroll', scheduleScrollUpdate, {passive:true});
-addEventListener('resize', scheduleScrollUpdate);
+addEventListener('resize', scheduleMeasure);
+new ResizeObserver(scheduleMeasure).observe(document.body);
+document.fonts?.ready.then(scheduleMeasure);
+measureLayout();
 updateScrollState();
 
 const burgerBtn = $('#burger');
 const resumeModal = $('#resumeModal');
 const resumeFrame = $('#resumeFrame');
-const resumeDownload = $('#resumeDownload');
-const resumeModalDownload = $('#resumeModalDownload');
-const resumeNewTab = $('#resumeNewTab');
 const encodedResumeUrl = encodeURI(RESUME_FILE);
 
 const reportModal = $('#reportModal');
@@ -2163,10 +2245,6 @@ const reportModalDownload = $('#reportModalDownload');
 const reportNewTab = $('#reportNewTab');
 let lastFocusedElement = null;
 const openPdfInTab = () => matchMedia('(max-width: 820px), (pointer: coarse)').matches;
-
-resumeDownload.href = encodedResumeUrl;
-resumeModalDownload.href = encodedResumeUrl;
-resumeNewTab.href = encodedResumeUrl;
 
 const anyModalOpen = () => resumeModal.classList.contains('open') || reportModal.classList.contains('open');
 
@@ -2243,6 +2321,14 @@ if(reportLinksContainer){
 burgerBtn.addEventListener('click', () => setMobileMenuOpen(!navBar.classList.contains('open')));
 $$('#menu a').forEach(link => link.addEventListener('click', () => setMobileMenuOpen(false)));
 $('#resumePreview').addEventListener('click', openResumeModal);
+
+const certBox = $('.skill-img-box');
+let certTipTimer;
+certBox?.addEventListener('click', () => {
+  certBox.classList.add('tip');
+  clearTimeout(certTipTimer);
+  certTipTimer = setTimeout(() => certBox.classList.remove('tip'), 2500);
+});
 $('#resumeClose').addEventListener('click', closeResumeModal);
 resumeModal.addEventListener('click', event => {
   if(event.target === resumeModal) closeResumeModal();
@@ -2345,7 +2431,6 @@ async function initCadViewer(){
       noticeBtn.className = 'file-dl';
       noticeBtn.id = 'cDownload';
       noticeBtn.disabled = true;
-      noticeBtn.setAttribute('aria-disabled', 'true');
       noticeBtn.textContent = 'Download Unavailable: Protected Team Asset';
       downloadContainer.append(noticeBtn);
     }else{
@@ -2514,13 +2599,11 @@ async function initCadViewer(){
     setView('iso');
   };
 
-  new IntersectionObserver(entries => {
-    stageVisible = entries[0].isIntersecting;
-  }).observe(stage);
+  let looping = false;
 
   function renderLoop(now){
+    if(!stageVisible){ looping = false; return; }
     requestAnimationFrame(renderLoop);
-    if(!stageVisible) return;
     if(cameraTween){
       const t = Math.min(1, (now - cameraTween.start) / 550);
       const eased = 1 - Math.pow(1 - t, 3);
@@ -2530,7 +2613,18 @@ async function initCadViewer(){
     controls.update();
     renderer.render(scene, camera);
   }
-  requestAnimationFrame(renderLoop);
+
+  function startLoop(){
+    if(looping) return;
+    looping = true;
+    requestAnimationFrame(renderLoop);
+  }
+
+  new IntersectionObserver(entries => {
+    stageVisible = entries[0].isIntersecting;
+    if(stageVisible) startLoop();
+  }).observe(stage);
+  startLoop();
 
   selectModel(0);
 }
