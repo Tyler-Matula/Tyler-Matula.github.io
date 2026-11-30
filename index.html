@@ -168,7 +168,6 @@ section {
 .lede {
   max-width: 52ch;
   font-size: clamp(18px,1.45vw,22px);
-  color: inherit;
   opacity: .88;
 }
 
@@ -269,7 +268,7 @@ section {
   text-decoration: none;
   opacity: .84;
   padding: 4px 0;
-  transition: opacity .25s var(--ease-smooth),transform .3s var(--ease-spring);
+  transition: opacity .25s var(--ease-smooth);
 }
 
 .nav nav a::after {
@@ -449,9 +448,13 @@ section {
 }
 
 .words {
-  font: 700 clamp(22px,2.3vw,34px)/1.32 var(--sans);
+  font: 700 clamp(17px,1.45vw,22px)/1.45 var(--sans);
   letter-spacing: -.025em;
-  max-width: 34em;
+  max-width: 52em;
+}
+
+.words p + p {
+  margin-top: 18px;
 }
 
 .js .words span {
@@ -642,7 +645,6 @@ section {
 .modal-desc-text {
   font-size: 14px;
   line-height: 1.5;
-  color: var(--white);
 }
 
 .modal-body {
@@ -679,7 +681,6 @@ section {
 .cad-desc {
   font-size: clamp(16px,1.15vw,19px);
   line-height: 1.55;
-  color: var(--white);
   opacity: .88;
   max-width: 42ch;
   margin-top: 4px;
@@ -727,7 +728,6 @@ section {
   right: 16px;
   bottom: 14px;
   font-size: 13px;
-  color: var(--white);
   background: rgba(0,14,47,.82);
   backdrop-filter: blur(8px);
   padding: 8px 14px;
@@ -819,25 +819,12 @@ section {
 .dark .tabs .on,
 .dark .ctl [aria-pressed=true] {
   background: var(--blue);
-  color: var(--white);
-  border-color: var(--blue-bright);
-}
-
-.dark .ctl .primary {
-  background: var(--blue);
-  color: var(--white);
-  border-color: var(--blue);
-}
-
-.dark .ctl .primary:hover {
-  background: var(--blue-bright);
   border-color: var(--blue-bright);
 }
 
 .below-dl {
   display: flex;
   align-items: center;
-  justify-content: flex-start;
 }
 
 .file-dl {
@@ -866,15 +853,13 @@ section {
 }
 
 .dark .file-dl {
-  background: transparent;
   color: var(--white);
-  border: 1px solid var(--line-dark);
+  border-color: var(--line-dark);
 }
 
 .dark .file-dl:hover:not(:disabled) {
   background: rgba(255,255,255,.08);
   border-color: var(--blue-bright);
-  color: var(--white);
 }
 
 .file-dl[aria-disabled="true"],
@@ -1146,22 +1131,12 @@ pre {
 .js .skills .cols > div {
   opacity: 0;
   transform: translateY(26px) scale(.97);
-  animation: none;
 }
 
 .js .skills.in .cols > div {
   opacity: 1;
   transform: none;
   animation: skillCardIn .62s var(--ease-out) backwards;
-}
-
-.js .skills.in .cols > div:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 16px 34px -16px rgba(77,140,255,.45);
-}
-
-.js .skills.in .cols > div:nth-child(1) {
-  animation-delay: 0ms;
 }
 
 .js .skills.in .cols > div:nth-child(2) {
@@ -1187,7 +1162,6 @@ pre {
 }
 
 .dark .cols > div:hover {
-  transform: translateY(-6px);
   animation: skillGlowPulse 2.4s var(--ease-smooth) infinite;
   border-color: var(--blue-bright);
 }
@@ -1201,8 +1175,6 @@ pre {
 .cols p {
   font-size: 14px;
   line-height: 1.45;
-  color: inherit;
-  font-style: normal;
 }
 
 .reports-dl {
@@ -1219,7 +1191,6 @@ pre {
   font-weight: 700;
   letter-spacing: .1em;
   text-transform: uppercase;
-  color: var(--white);
 }
 
 .report-links {
@@ -1255,31 +1226,21 @@ pre {
   width: 100%;
   aspect-ratio: 16/10;
   border-radius: 10px;
-  border: 1px dashed var(--line);
-  background: var(--skill-img,none) center/cover no-repeat, repeating-linear-gradient(45deg,rgba(29,99,220,.06) 0,rgba(29,99,220,.06) 8px,transparent 8px,transparent 16px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 8px;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  color: var(--slate-mid);
+  border: 1px dashed var(--line-dark);
   overflow: hidden;
   transition: transform .35s var(--ease-spring),border-color .28s var(--ease-smooth);
+}
+
+.skill-img-box img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .cols > div:hover .skill-img-box {
   transform: scale(1.02);
   border-color: rgba(77,140,255,.55);
-}
-
-.dark .skill-img-box {
-  border-color: var(--line-dark);
-  background: var(--skill-img,none) center/cover no-repeat, repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0,rgba(255,255,255,.05) 8px,transparent 8px,transparent 16px);
-  color: var(--white);
 }
 
 @media (max-width:1100px) {
@@ -1297,17 +1258,7 @@ pre {
   --track-fill: 0;
 }
 
-.tl::before {
-  content: "";
-  position: absolute;
-  left: 5px;
-  top: 30px;
-  bottom: 30px;
-  width: 2px;
-  background: rgba(29,99,220,.16);
-  border-radius: 2px;
-}
-
+.tl::before,
 .tl::after {
   content: "";
   position: absolute;
@@ -1315,8 +1266,15 @@ pre {
   top: 30px;
   bottom: 30px;
   width: 2px;
-  background: linear-gradient(180deg,var(--blue),var(--blue-bright));
   border-radius: 2px;
+}
+
+.tl::before {
+  background: rgba(29,99,220,.16);
+}
+
+.tl::after {
+  background: linear-gradient(180deg,var(--blue),var(--blue-bright));
   transform-origin: 50% 0;
   transform: scaleY(var(--track-fill));
   will-change: transform;
@@ -1355,7 +1313,6 @@ pre {
 .js .tl li {
   opacity: 0;
   transform: translateX(-18px) translateY(14px);
-  animation: none;
 }
 
 .js .tl li.in {
@@ -1415,7 +1372,6 @@ pre {
 .js .contact .wrap > * {
   opacity: 0;
   transform: translateY(28px);
-  animation: none;
 }
 
 .js .contact.in .wrap > * {
@@ -1578,7 +1534,10 @@ pre {
 <section class="about light" id="about" data-theme="light">
   <div class="wrap">
     <h2 class="rv">About Me</h2>
-    <p class="words" id="words">I am a first-year Mechanical Engineering student in the Honors Program at the University of Connecticut. I was initially drawn to mechanical engineering because I wanted to better understand the complex systems I interact with every day and, hopefully, innovate them in ways that improve the human condition. I am actively seeking research and internship opportunities, particularly related to aerospace, manufacturing, and medical technologies.</p>
+    <div class="words" id="words">
+      <p>I am a first-year Mechanical Engineering student in the Honors Program at the University of Connecticut. Having earned 60+ credits through high school dual enrollment programs, I started with sophomore academic standing, and my coursework so far includes Physics I, Calculus II, Computing, and Design Labs. Since arriving, I have had the opportunity to participate in several organizations, including Formula SAE and the American Society of Mechanical Engineers (ASME).</p>
+      <p>I was initially drawn to mechanical engineering because I wanted to better understand the complex systems I interact with every day and, hopefully, innovate them in ways that improve the human condition. I am actively seeking research and internship opportunities, particularly related to aerospace, manufacturing, and medical technologies.</p>
+    </div>
     <div class="resume-box" aria-label="Résumé">
       <div class="resume-meta">
         <div class="resume-top">
@@ -1665,7 +1624,9 @@ pre {
         <h3>Computer-aided Design</h3>
         <p>I have experience using CAD software, including SolidWorks, and earned my CSWA certificate last February. I am excited to develop my skills as I work with more complex CAD modeling.</p>
         <div class="skill-img">
-          <div class="skill-img-box" style="--skill-img: url('images/SolidWorks-CSWA-Certificate.png')"></div>
+          <div class="skill-img-box">
+            <img src="images/SolidWorks-CSWA-Certificate.png" alt="SolidWorks Certified Associate (CSWA) Certificate">
+          </div>
         </div>
       </div>
       <div>
@@ -1889,11 +1850,7 @@ class TicTacToe:
         return full_list
 
     def is_draw(self):
-        empty_list = self.open_spaces()
-        if len(empty_list) == 0:
-            return True
-        else:
-            return False
+        return len(self.open_spaces()) == 0
 
     def won_game(self, symbol):
         for r in range(3):
@@ -1922,11 +1879,11 @@ class TicTacToe:
 
     def get_cpu_move(self, cpu, human):
         cpu_win_moves = self.winning_moves(cpu)
-        if len(cpu_win_moves) > 0:
+        if cpu_win_moves:
             return random.choice(cpu_win_moves)
 
         human_win_moves = self.winning_moves(human)
-        if len(human_win_moves) > 0:
+        if human_win_moves:
             return random.choice(human_win_moves)
 
         available = self.open_spaces()
@@ -1935,12 +1892,9 @@ class TicTacToe:
             return (1, 1)
 
         corners = [(0, 0), (0, 2), (2, 0), (2, 2)]
-        open_corners = []
-        for move in corners:
-            if move in available:
-                open_corners.append(move)
+        open_corners = [move for move in corners if move in available]
 
-        if len(open_corners) > 0:
+        if open_corners:
             return random.choice(open_corners)
 
         return random.choice(available)
@@ -1977,17 +1931,14 @@ class TicTacToe:
             if self.won_game(human):
                 print("You win!")
                 break
-            elif self.won_game(cpu):
+            if self.won_game(cpu):
                 print("You lose!")
                 break
-            elif self.is_draw():
+            if self.is_draw():
                 print("It's a draw!")
                 break
 
-            if turn == human:
-                turn = cpu
-            else:
-                turn = human
+            turn = cpu if turn == human else human
 
 if __name__ == "__main__":
     game = TicTacToe()
@@ -2122,11 +2073,14 @@ const aboutWords = $('#words');
 const navBar = $('#nav');
 const themedSections = $$('[data-theme]');
 
-aboutWords.innerHTML = aboutWords.textContent.trim()
-  .split(/\s+/)
-  .map(word => `<span>${word}</span>`)
-  .join(' ');
-const wordSpans = $$('span', aboutWords);
+const wordSpans = [];
+$$('p', aboutWords).forEach(p => {
+  p.innerHTML = p.textContent.trim()
+    .split(/\s+/)
+    .map(word => `<span>${word}</span>`)
+    .join(' ');
+  wordSpans.push(...$$('span', p));
+});
 
 function updateScrollState(){
   const y = scrollY;
@@ -2214,13 +2168,15 @@ resumeDownload.href = encodedResumeUrl;
 resumeModalDownload.href = encodedResumeUrl;
 resumeNewTab.href = encodedResumeUrl;
 
-function anyModalOpen(){
-  return resumeModal.classList.contains('open') || reportModal.classList.contains('open');
+const anyModalOpen = () => resumeModal.classList.contains('open') || reportModal.classList.contains('open');
+
+function syncBodyLock(){
+  document.body.classList.toggle('locked', navBar.classList.contains('open') || anyModalOpen());
 }
 
 function setMobileMenuOpen(isOpen){
   navBar.classList.toggle('open', isOpen);
-  document.body.classList.toggle('locked', isOpen || anyModalOpen());
+  syncBodyLock();
   burgerBtn.setAttribute('aria-expanded', String(isOpen));
   burgerBtn.textContent = isOpen ? 'Close' : 'Menu';
   updateScrollState();
@@ -2232,7 +2188,7 @@ function openResumeModal(){
   resumeFrame.src = `${encodedResumeUrl}#zoom=100`;
   resumeModal.classList.add('open');
   resumeModal.setAttribute('aria-hidden', 'false');
-  document.body.classList.add('locked');
+  syncBodyLock();
   $('#resumeClose').focus();
 }
 
@@ -2240,16 +2196,16 @@ function closeResumeModal(){
   if(!resumeModal.classList.contains('open')) return;
   resumeModal.classList.remove('open');
   resumeModal.setAttribute('aria-hidden', 'true');
-  document.body.classList.toggle('locked', navBar.classList.contains('open') || reportModal.classList.contains('open'));
+  syncBodyLock();
   resumeFrame.removeAttribute('src');
-  if(lastFocusedElement && typeof lastFocusedElement.focus === 'function') lastFocusedElement.focus();
+  lastFocusedElement?.focus?.();
   lastFocusedElement = null;
 }
 
 function openReportModal(report){
-  lastFocusedElement = document.activeElement;
   const encodedUrl = encodeURI(report.file);
-  if(openPdfInTab()){ window.open(encodedUrl, '_blank', 'noopener'); lastFocusedElement = null; return; }
+  if(openPdfInTab()){ window.open(encodedUrl, '_blank', 'noopener'); return; }
+  lastFocusedElement = document.activeElement;
   reportModalTitle.textContent = report.title;
   reportModalDesc.textContent = report.desc || '';
   reportModalDownload.href = encodedUrl;
@@ -2258,7 +2214,7 @@ function openReportModal(report){
   reportFrame.src = `${encodedUrl}#zoom=100`;
   reportModal.classList.add('open');
   reportModal.setAttribute('aria-hidden', 'false');
-  document.body.classList.add('locked');
+  syncBodyLock();
   $('#reportClose').focus();
 }
 
@@ -2266,9 +2222,9 @@ function closeReportModal(){
   if(!reportModal.classList.contains('open')) return;
   reportModal.classList.remove('open');
   reportModal.setAttribute('aria-hidden', 'true');
-  document.body.classList.toggle('locked', navBar.classList.contains('open') || resumeModal.classList.contains('open'));
+  syncBodyLock();
   reportFrame.removeAttribute('src');
-  if(lastFocusedElement && typeof lastFocusedElement.focus === 'function') lastFocusedElement.focus();
+  lastFocusedElement?.focus?.();
   lastFocusedElement = null;
 }
 
@@ -2322,12 +2278,10 @@ addEventListener('keydown', event => {
 
 const revealObserver = new IntersectionObserver(entries => {
   entries.forEach(entry => {
+    entry.target.classList.remove('in');
     if(entry.isIntersecting){
-      entry.target.classList.remove('in');
       void entry.target.offsetWidth;
       entry.target.classList.add('in');
-    }else{
-      entry.target.classList.remove('in');
     }
   });
 }, {threshold:.05});
@@ -2344,7 +2298,7 @@ function lazyInit(selector, initFn, onError){
       .then(initFn)
       .catch(err => {
         console.warn(err);
-        if(onError) onError();
+        onError?.();
       });
   }, {rootMargin:'700px'}).observe(target);
 }
@@ -2541,11 +2495,6 @@ async function initCadViewer(){
   });
 
   if(tabContainer.firstChild) tabContainer.firstChild.classList.add('on');
-  if(MODELS[0]){
-    $('#cadTitle').textContent = MODELS[0].name;
-    $('#cadDesc').textContent = MODELS[0].desc || '';
-  }
-  renderDownloadControl(MODELS[0]);
 
   $$('[data-v]').forEach(btn => {
     btn.onclick = () => setView(btn.dataset.v);
@@ -2658,7 +2607,7 @@ async function loadPythonRuntime(){
     }
     pyodideInstance = await loadPyodide();
     pyodideInstance.runPython(PY_RUNNER);
-    runPass = pyodideInstance.globals.get('run_pass');
+    runPass = pyodideInstance.globals.get('run__pass');
     appendConsoleLine('Ready.', 'dim');
     return pyodideInstance;
   })();
@@ -2705,7 +2654,7 @@ function initPythonIde(){
   });
 
   const submit = value => {
-    if(!session || !session.resolve) return;
+    if(!session?.resolve) return;
     const {resolve} = session;
     session.resolve = null;
     session.used.add(value);
@@ -2714,7 +2663,7 @@ function initPythonIde(){
   };
 
   const stopSession = () => {
-    if(session && session.resolve) session.resolve(null);
+    if(session?.resolve) session.resolve(null);
     session = null;
     lockPrompt();
     setRunButton(false);
@@ -2733,7 +2682,7 @@ function initPythonIde(){
   const buildQuickButtons = quick => {
     el.quick.replaceChildren();
     el.quick.hidden = !quick;
-    el.quick.toggleAttribute('data-grid', Boolean(quick && quick.columns));
+    el.quick.toggleAttribute('data-grid', Boolean(quick?.columns));
     if(!quick) return;
     el.quick.style.setProperty('--cols', quick.columns || 1);
     quick.values.forEach(value => {
